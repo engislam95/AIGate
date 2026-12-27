@@ -1,6 +1,21 @@
 # AIGate
 
 
+
+
+### Local-First AI Gateway & Provider Management Platform
+
+**One gateway. Multiple AI providers. Your credentials under your control.**
+
+AIGate is a self-hosted AI gateway that provides a unified interface for connecting to and interacting with multiple AI providers.
+
+It simplifies AI integration by allowing applications to communicate through a single API instead of implementing separate integrations for every provider.
+
+Configure your providers, manage credentials, discover available models, and interact with AI models from one centralized platform.
+
+---
+
+
 ## Screenshots
 
 ### Dashboard
@@ -15,17 +30,6 @@
 ### Login
 ![Login](docs/screenshots/Login.png)
 
-### Local-First AI Gateway & Provider Management Platform
-
-**One gateway. Multiple AI providers. Your credentials under your control.**
-
-AIGate is a self-hosted AI gateway that provides a unified interface for connecting to and interacting with multiple AI providers.
-
-It simplifies AI integration by allowing applications to communicate through a single API instead of implementing separate integrations for every provider.
-
-Configure your providers, manage credentials, discover available models, and interact with AI models from one centralized platform.
-
----
 
 ## Key Features
 
@@ -121,8 +125,14 @@ Create and activate a virtual environment:
 ```bash
 python -m venv .venv
 
-# Windows
+# Windows CMD
 .venv\Scripts\activate
+
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# Git Bash (Windows)
+source .venv/Scripts/activate
 
 # Linux / macOS
 source .venv/bin/activate
