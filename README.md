@@ -1,37 +1,44 @@
 # AIGate
 
-**A Local-First AI Gateway & Usage Management Platform**
+### Local-First AI Gateway & Provider Management Platform
 
-AIGate provides a unified gateway for connecting to and managing multiple AI providers through a single API.
+**One gateway. Multiple AI providers. Your credentials under your control.**
 
-Instead of integrating each AI provider separately into your applications, AIGate gives you one centralized interface to configure providers, manage credentials, retrieve available models, and send chat requests.
+AIGate is a self-hosted AI gateway that provides a unified interface for connecting to and interacting with multiple AI providers.
 
-## Features
+It simplifies AI integration by allowing applications to communicate through a single API instead of implementing separate integrations for every provider.
 
-- **Multiple AI Providers** — Connect to providers such as OpenAI, Groq, and Ollama.
-- **Centralized API** — Interact with different AI providers through a unified API.
-- **Credential Management** — Configure provider API keys per user, with encrypted storage.
+Configure your providers, manage credentials, discover available models, and interact with AI models from one centralized platform.
+
+---
+
+## Key Features
+
+- **Multi-Provider Integration** — Connect to OpenAI, Groq, Ollama, and other supported providers.
+- **Unified API** — Access different AI providers through a centralized API interface.
+- **Credential Management** — Configure provider credentials independently for each user.
+- **Encrypted Credential Storage** — Encrypt provider API keys before storing them in the database.
 - **Model Discovery** — Retrieve available models from supported providers.
-- **Provider Management** — Connect and disconnect provider configurations.
-- **Authentication** — User registration, login, and protected endpoints.
-- **Local-First Architecture** — Run AIGate on your own machine and maintain control over your provider configurations.
+- **Provider Management** — Configure, manage, and disconnect provider integrations.
+- **Authentication & Authorization** — User registration, login, and protected API endpoints.
+- **Local-First Deployment** — Run AIGate on your own infrastructure and maintain control over your provider configurations.
 
 ## Architecture
 
-AIGate consists of two main applications:
+AIGate is built around two main components:
 
-| Application | Responsibility |
+| Component | Responsibility |
 |---|---|
-| Backend | Authentication, provider management, credential handling, and AI integrations |
-| Frontend | Dashboard, provider configuration, model selection, and chat interface |
+| **Backend** | REST API, authentication, provider management, credential encryption, model discovery, and AI integrations. |
+| **Frontend** | Dashboard, provider configuration, model selection, and AI chat interface. |
 
-## Tech Stack
+### Technology Stack
 
 **Backend**
 - Python
 - FastAPI
 - PostgreSQL
-- SQLAlchemy
+- SQLAlchemy 2.x
 - Alembic
 - Pydantic
 - HTTPX
@@ -43,11 +50,12 @@ AIGate consists of two main applications:
 - Tailwind CSS
 - Redux Toolkit
 - Axios
+- React Router
 
 ## Project Structure
 
 ```text
-aigate/
+AIGate/
 ├── backend/
 │   ├── app/
 │   │   ├── api/
@@ -56,10 +64,17 @@ aigate/
 │   │   ├── models/
 │   │   ├── schemas/
 │   │   └── services/
-│   └── migrations/
-└── frontend/
-    ├── public/
-    └── src/
+│   ├── migrations/
+│   ├── alembic.ini
+│   ├── requirements.txt
+│   └── README.md
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   └── README.md
+│
+└── README.md
 ```
 
 ## Getting Started
@@ -71,24 +86,26 @@ aigate/
 - PostgreSQL
 - Ollama (optional, for local AI inference)
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/AIGate.git
+git clone https://github.com/engislam95/AIGate.git
 cd AIGate
 ```
 
 ### 2. Backend Setup
 
+Navigate to the backend directory:
+
 ```bash
 cd backend
-
-python -m venv .venv
 ```
 
-Activate the virtual environment:
+Create and activate a virtual environment:
 
 ```bash
+python -m venv .venv
+
 # Windows
 .venv\Scripts\activate
 
@@ -102,37 +119,72 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Configure your environment variables and PostgreSQL connection, then apply database migrations:
+Configure your environment:
+
+```bash
+# Windows
+copy .env.example .env
+
+# Linux / macOS
+cp .env.example .env
+```
+
+Update `.env` with your configuration:
+
+```env
+SECRET_KEY=your_secret_key
+ENCRYPTION_KEY=your_fernet_key
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+DATABASE_URL=postgresql://postgres:password@localhost:5432/aigate
+```
+
+Create the PostgreSQL database and apply migrations:
 
 ```bash
 alembic upgrade head
 ```
 
-Start the backend:
+Start the development server:
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-API documentation:
+The backend will be available at:
 
-`http://localhost:8000/docs`
+- **API:** http://localhost:8000
+- **Swagger UI:** http://localhost:8000/docs
+- **ReDoc:** http://localhost:8000/redoc
 
 ### 3. Frontend Setup
 
-Open another terminal:
+Open a separate terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
-npm install
-npm run dev
 ```
 
-Configure the frontend API base URL in your environment:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env` file:
 
 ```env
 VITE_API_BASE_URL=http://localhost:8000/api/v1
 ```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The frontend will be available at the local URL provided by Vite, usually:
+
+http://localhost:5173
 
 ## Supported Providers
 
@@ -142,27 +194,44 @@ VITE_API_BASE_URL=http://localhost:8000/api/v1
 | Groq | OpenAI-compatible API |
 | Ollama | Local Ollama API |
 
-Provider support and available capabilities may vary.
+Provider capabilities and model availability depend on the provider's API and configuration.
 
 ## Security & Privacy
 
-AIGate is designed with a local-first approach. Provider credentials are encrypted before being stored in the local database.
+AIGate follows a local-first approach to credential management.
 
-When using cloud providers, prompts and requests are still sent to the selected provider for inference. When using Ollama locally, inference can run on your own machine.
+- Provider API keys are encrypted before being stored in the database.
+- Provider configurations are associated with individual users.
+- Authentication protects user-specific API operations.
+- AIGate can run locally on infrastructure controlled by the user.
+
+**Important:** Local deployment does not mean every AI request stays local. When using cloud providers, prompts and responses are exchanged with the selected provider. With Ollama, inference can run locally on your machine.
 
 ## Roadmap
 
-- [x] User authentication
-- [x] Provider catalog
+The following items represent the current development direction:
+
+- [x] User authentication and protected endpoints
+- [x] Provider catalog management
 - [x] Per-user provider configuration
-- [x] Encrypted API key storage
-- [x] Model discovery
+- [x] Encrypted API credential storage
+- [x] Provider model discovery
 - [x] Unified chat completion endpoint
-- [x] Frontend dashboard and chat interface
+- [x] Frontend dashboard
+- [x] Provider management interface
+- [x] AI chat interface
 - [ ] Usage tracking and analytics
 - [ ] Additional provider integrations
 - [ ] Docker support
+- [ ] Improved request monitoring and observability
+
+## Documentation
+
+AIGate includes dedicated documentation for each application:
+
+- [Backend Documentation](backend/README.md) — Backend installation, environment configuration, database migrations, and API capabilities.
+- [Frontend Documentation](frontend/README.md) — Frontend setup, technology stack, available scripts, and project structure.
 
 ## License
 
-License information will be added in a future release.
+No license has been assigned yet. All rights are reserved by the repository owner unless a license is added.
