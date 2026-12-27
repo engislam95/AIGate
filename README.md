@@ -1,5 +1,20 @@
 # AIGate
 
+
+## Screenshots
+
+### Dashboard
+![Dashboard](docs/screenshots/Dashboard.png)
+
+### Providers
+![Providers](docs/screenshots/Provider.png)
+
+### Chat
+![Chat](docs/screenshots/Chat.png)
+
+### Login
+![Login](docs/screenshots/Login.png)
+
 ### Local-First AI Gateway & Provider Management Platform
 
 **One gateway. Multiple AI providers. Your credentials under your control.**
